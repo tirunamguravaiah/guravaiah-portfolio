@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECG Emotion Recognition – AI/ML Live Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #07090f; --bg2: #0d1117; --card: #111827; --border: rgba(0,212,255,.16);
+      --text: #e2e8f0; --muted: #8b949e; --cyan: #00d4ff; --green: #22c55e; --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1rem 5%; background: var(--bg2); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; font-size: 1.1rem; font-weight: 700; color: var(--cyan); }
+    .btn {
+      font-family: inherit; font-size: .85rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); padding: .5rem .9rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; text-decoration: none; transition: .2s;
+    }
+    .btn-primary { background: var(--cyan); color: #07090f; border-color: var(--cyan); font-weight: 600; }
+    .btn.active { background: rgba(0,212,255,.18); border-color: var(--cyan); color: var(--cyan); }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.5rem 5% 3rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1.25rem; align-items: center; }
+    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; }
+    h2 { font-size: 1rem; font-weight: 600; margin-bottom: .9rem; color: #fff; }
+    .chart-box { position: relative; height: 260px; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .metric { background: rgba(0,212,255,.05); border: 1px solid var(--border); border-radius: 12px; padding: .85rem; }
+    .m-label { font-size: .74rem; color: var(--muted); text-transform: uppercase; }
+    .m-val { font-size: 1.25rem; font-weight: 700; color: var(--cyan); margin-top: .2rem; }
+    .pred-box {
+      margin-top: 1rem; padding: 1rem; border-radius: 12px;
+      background: rgba(34,197,94,.08); border: 1px solid rgba(34,197,94,.3);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pred-state { font-size: 1.15rem; font-weight: 700; color: var(--green); }
+    .badge { font-size: .78rem; padding: 4px 10px; border-radius: 20px; background: rgba(0,212,255,.12); color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i class="fas fa-heartbeat"></i> AI-Powered ECG Emotion Recognition <span class="badge">DREAMER Dataset</span></div>
+    <a href="../index.html#projects" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <span style="font-size:.86rem;color:var(--muted)">Select ECG Sample Preset:</span>
+      <button class="btn active" data-preset="happy">Happy / Amused</button>
+      <button class="btn" data-preset="calm">Calm / Relaxed</button>
+      <button class="btn" data-preset="stressed">Stressed / Fear</button>
+      <button class="btn" data-preset="sad">Sad / Low Arousal</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2><i class="fas fa-wave-square"></i> ECG Signal Preprocessing (Raw vs. Wavelet/DCT Denoised)</h2>
+        <div class="chart-box"><canvas id="ecgChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fas fa-brain"></i> Extracted Features &amp; CNN-LSTM Classification</h2>
+        <div class="metrics">
+          <div class="metric"><div class="m-label">Heart Rate</div><div class="m-val" id="hrVal">84 BPM</div></div>
+          <div class="metric"><div class="m-label">HRV (SDNN)</div><div class="m-val" id="hrvVal">52 ms</div></div>
+          <div class="metric"><div class="m-label">Wavelet Energy</div><div class="m-val" id="wavVal">0.87</div></div>
+          <div class="metric"><div class="m-label">DCT Peak Ratio</div><div class="m-val" id="dctVal">1.42</div></div>
+        </div>
+        <div class="pred-box">
+          <div>
+            <div style="font-size:.75rem;color:var(--muted)">Predicted Emotion (CNN + LSTM)</div>
+            <div class="pred-state" id="predLabel">Happy / High Valence</div>
+          </div>
+          <div class="badge" id="confBadge">Confidence: 93.4%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fas fa-chart-bar"></i> Model Evaluation on DREAMER Dataset (Peak Accuracy: 91.7%)</h2>
+      <div class="chart-box" style="height:220px"><canvas id="modelChart"></canvas></div>
+    </div>
+  </main>
+
+  <script>
+    const presets = {
+      happy: { hr: '84 BPM', hrv: '52 ms', wav: '0.87', dct: '1.42', label: 'Happy / High Valence', conf: '93.4%', freq: 1.35, noise: 0.14 },
+      calm: { hr: '66 BPM', hrv: '74 ms', wav: '0.62', dct: '1.15', label: 'Calm / Relaxed', conf: '92.1%', freq: 1.0, noise: 0.10 },
+      stressed: { hr: '104 BPM', hrv: '29 ms', wav: '0.95', dct: '1.86', label: 'Stressed / High Arousal', conf: '91.8%', freq: 1.75, noise: 0.22 },
+      sad: { hr: '62 BPM', hrv: '41 ms', wav: '0.54', dct: '0.94', label: 'Sad / Low Valence', conf: '89.6%', freq: 0.9, noise: 0.15 }
+    };
+
+    let ecgChart;
+
+    function generateECG(freq, noiseAmp) {
+      const labels = [], raw = [], clean = [];
+      for (let i = 0; i < 140; i++) {
+        labels.push(i);
+        const phase = ((i * freq) % 35) / 35;
+        let v = 0;
+        if (phase > 0.12 && phase < 0.2) v = 0.18 * Math.sin(((phase - 0.12) / 0.08) * Math.PI);
+        else if (phase >= 0.28 && phase < 0.31) v = -0.22;
+        else if (phase >= 0.31 && phase < 0.36) v = 1.25 * Math.sin(((phase - 0.31) / 0.05) * Math.PI);
+        else if (phase >= 0.36 && phase < 0.4) v = -0.35;
+        else if (phase >= 0.52 && phase < 0.68) v = 0.32 * Math.sin(((phase - 0.52) / 0.16) * Math.PI);
+        clean.push(+v.toFixed(3));
+        raw.push(+(v + (Math.random() - 0.5) * noiseAmp * 2).toFixed(3));
+      }
+      return { labels, raw, clean };
+    }
+
+    function renderPreset(key) {
+      const p = presets[key];
+      document.getElementById('hrVal').textContent = p.hr;
+      document.getElementById('hrvVal').textContent = p.hrv;
+      document.getElementById('wavVal').textContent = p.wav;
+      document.getElementById('dctVal').textContent = p.dct;
+      document.getElementById('predLabel').textContent = p.label;
+      document.getElementById('confBadge').textContent = 'Confidence: ' + p.conf;
+
+      const sig = generateECG(p.freq, p.noise);
+      if (ecgChart) ecgChart.destroy();
+      ecgChart = new Chart(document.getElementById('ecgChart'), {
+        type: 'line',
+        data: {
+          labels: sig.labels,
+          datasets: [
+            { label: 'Raw Noisy ECG', data: sig.raw, borderColor: 'rgba(245,158,11,0.55)', borderWidth: 1.5, pointRadius: 0 },
+            { label: 'Wavelet / DCT Denoised ECG', data: sig.clean, borderColor: '#00d4ff', borderWidth: 2.2, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { display: false },
+            y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#8b949e' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        renderPreset(this.dataset.preset);
+      });
+    });
+
+    new Chart(document.getElementById('modelChart'), {
+      type: 'bar',
+      data: {
+        labels: ['SVM (Baseline)', 'PSO-Optimized SVM', 'CNN', 'LSTM', 'CNN + LSTM (Hybrid)'],
+        datasets: [{
+          label: 'Accuracy (%) on DREAMER Dataset',
+          data: [78.4, 83.2, 88.5, 89.1, 91.7],
+          backgroundColor: ['#475569', '#64748b', '#0284c7', '#0ea5e9', '#22c55e'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          y: { min: 65, max: 100, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#8b949e' } },
+          x: { grid: { display: false }, ticks: { color: '#e2e8f0' } }
+        },
+        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+      }
+    });
+
+    renderPreset('happy');
+  </script>
+</body>
+</html>

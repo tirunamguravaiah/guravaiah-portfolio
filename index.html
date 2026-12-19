@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tirunam Guravaiah – FullStack Developer</title>
+  <title>Tirunam Guravaiah – Frontend &amp; Full Stack Developer</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -20,12 +20,13 @@
 
 <!-- ========== NAVBAR ========== -->
 <nav id="navbar">
-  <div class="nav-logo">TIRUNAM GURAVAIAH </div>
+  <div class="nav-logo">TIRUNAM GURAVAIAH</div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#home" class="active">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -43,14 +44,17 @@
     <p class="role">
       And I'm a&nbsp;<span id="typed-text"></span><span class="cursor-blink">|</span>
     </p>
-    <p class="home-desc">I am a passionate Full Stack Developer skilled in building modern, responsive web applications. I specialize in both frontend and backend technologies, turning ideas into powerful digital experiences.</p>
+    <p class="home-desc">
+      Electronics and Communication Engineering graduate skilled in frontend web development using HTML5, CSS3,
+      JavaScript (ES6+), and React.js — building responsive, user-friendly interfaces and interactive web applications.
+    </p>
     <div class="socials">
-      <a href="#" aria-label="Twitter"  class="social-link"><i class="fab fa-twitter"></i></a>
-      <a href="#" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-      <a href="#" aria-label="GitHub"   class="social-link"><i class="fab fa-github"></i></a>
+      <a href="https://github.com/tirunamguravaiah" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/tirunamguravaiah" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:tguravaiah327@gmail.com" aria-label="Email" class="social-link"><i class="fas fa-envelope"></i></a>
     </div>
     <div class="home-btns">
-      <a href="#" class="btn btn-cyan">Download CV &nbsp;<i class="fas fa-download"></i></a>
+      <a href="resume.pdf" download="Tirunam_Guravaiah_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">Download CV &nbsp;<i class="fas fa-download"></i></a>
       <a href="#contact" class="btn btn-outline">Hire Me &nbsp;<i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
@@ -64,49 +68,45 @@
       <div class="ring ring-lg spin-ccw"></div>
 
       <!-- Floating tech icons -->
-      <div class="ficon fc-1"><i class="fab fa-java"></i><span>Java</span></div>
-      <div class="ficon fc-2"><i class="fas fa-leaf"></i><span>Spring</span></div>
+      <div class="ficon fc-1"><i class="fab fa-react"></i><span>React.js</span></div>
+      <div class="ficon fc-2"><i class="fab fa-js-square"></i><span>JavaScript</span></div>
       <div class="ficon fc-3"><i class="fas fa-database"></i><span>MongoDB</span></div>
       <div class="ficon fc-4"><i class="fab fa-html5"></i><span>HTML5</span></div>
-      <div class="ficon fc-5"><i class="fas fa-brain"></i><span>AI/ML</span></div>
-      <div class="ficon fc-6"><i class="fas fa-code"></i><span>Fullstack</span></div>
+      <div class="ficon fc-6"><i class="fab fa-java"></i><span>Java</span></div>
 
       <!-- Central terminal card -->
       <div class="terminal-glow">
         <div class="terminal">
-          <!-- Window bar -->
           <div class="term-bar">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
             <span class="dot green"></span>
             <span class="term-title">tirunam@dev:~</span>
           </div>
-          <!-- Code lines -->
           <div class="term-body">
             <div class="code-line cl-1">
-              <span class="c-purple">class</span>&nbsp;<span class="c-cyan">Developer</span>&nbsp;{
+              <span class="c-purple">const</span>&nbsp;<span class="c-cyan">developer</span>&nbsp;= {
             </div>
             <div class="code-line cl-2">
-              &nbsp;&nbsp;<span class="c-blue">name</span>&nbsp;=&nbsp;<span class="c-green">"Tirunam"</span>;
+              &nbsp;&nbsp;<span class="c-blue">name</span>:&nbsp;<span class="c-green">"Tirunam"</span>,
             </div>
             <div class="code-line cl-3">
-              &nbsp;&nbsp;<span class="c-blue">skills</span>&nbsp;=&nbsp;[<span class="c-orange">"Java"</span>,
+              &nbsp;&nbsp;<span class="c-blue">stack</span>:&nbsp;[<span class="c-orange">"HTML/CSS"</span>,
             </div>
             <div class="code-line cl-4">
-              &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-orange">"Spring Boot"</span>,&nbsp;<span class="c-orange">"MongoDB"</span>];
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-orange">"JS"</span>,&nbsp;<span class="c-orange">"React.js"</span>],
             </div>
             <div class="code-line cl-5">
-              &nbsp;&nbsp;<span class="c-blue">passion</span>&nbsp;=&nbsp;<span class="c-green">"AI &amp; Web Dev"</span>;
+              &nbsp;&nbsp;<span class="c-blue">focus</span>:&nbsp;<span class="c-green">"UI &amp; AI/ML"</span>
             </div>
             <div class="code-line cl-6">
-              }&nbsp;<span class="c-muted">// always learning</span>
+              };&nbsp;<span class="c-muted">// always learning</span>
             </div>
             <div class="code-line cl-7">
-              <span class="c-green">✓</span>&nbsp;<span class="c-muted">Build complete.</span>&nbsp;<span class="term-cursor">▌</span>
+              <span class="c-green">&#10003;</span>&nbsp;<span class="c-muted">Build complete.</span>&nbsp;<span class="term-cursor">&#9612;</span>
             </div>
           </div>
         </div>
-        <!-- Status badge -->
         <div class="status-badge">
           <span class="status-dot"></span>Available for work
         </div>
@@ -127,21 +127,28 @@
     <div class="about-image fade-in-left">
       <div class="circle-wrap-sm">
         <div class="circle-img-sm">
-          <img src="ChatGPT Image Feb 27, 2026, 08_26_14 AM.png" alt="Tirunam Guravaiah">
+          <img src="profile.jpg" alt="Tirunam Guravaiah">
         </div>
       </div>
     </div>
     <div class="about-content fade-in-right">
       <p class="section-sub">Get To Know</p>
       <h2>About <span>Me</span></h2>
-      <h3>FullStack Developer!</h3>
-      <p>I am a passionate Full Stack Developer skilled in building modern, responsive web applications. I specialize in both frontend and backend technologies, turning ideas into powerful digital experiences.</p>
+      <h3>Frontend &amp;</h3>
+      <p>
+        Electronics and Communication Engineering graduate with knowledge of frontend web development using HTML5, CSS3,
+        JavaScript (ES6+), and React.js. Experienced in developing responsive, user-friendly web interfaces, reusable
+        components, and interactive web applications. Familiar with React Hooks, component-based architecture, state
+        management, DOM manipulation, API integration, and modern UI/UX principles. Proficient in Git and GitHub for
+        version control and collaborative development.
+      </p>
       <div class="info-grid">
         <div class="info-item"><span class="label">Name:</span><span class="value">Tirunam Guravaiah</span></div>
         <div class="info-item"><span class="label">Email:</span><span class="value">tguravaiah327@gmail.com</span></div>
-        <div class="info-item"><span class="label">Phone:</span><span class="value">7780731724</span></div>
-        <div class="info-item"><span class="label">City:</span><span class="value">Tirupati</span></div>
-        <div class="info-item"><span class="label">Freelance:</span><span class="value highlight">Available</span></div>
+        <div class="info-item"><span class="label">Phone:</span><span class="value">+91 7780731724</span></div>
+        <div class="info-item"><span class="label">Degree:</span><span class="value">B.Tech ECE (GPA: 7.21/10.0)</span></div>
+        <div class="info-item"><span class="label">Location:</span><span class="value">Tirupati, India</span></div>
+        <div class="info-item"><span class="label">Availability:</span><span class="value highlight">Open to Work</span></div>
       </div>
       <a href="#contact" class="btn btn-cyan">Contact Me &nbsp;<i class="fas fa-arrow-right"></i></a>
     </div>
@@ -151,8 +158,39 @@
 <!-- ========== EXPERIENCE ========== -->
 <section id="experience">
   <p class="section-sub center">What I've Done</p>
-  <h2 class="section-title">My <span>Experience</span></h2>
+  <h2 class="section-title">Work <span>Experience</span></h2>
   <div class="experience-timeline">
+
+    <!-- Java Intern -->
+    <div class="timeline-card fade-in">
+      <div class="timeline-dot"><i class="fab fa-java"></i></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div class="timeline-logo"><i class="fab fa-java"></i></div>
+          <div class="timeline-meta">
+            <h3>Java Intern</h3>
+            <span class="company"><i class="fas fa-code"></i>&nbsp;Web &amp; Java Development</span>
+            <span class="duration"><i class="fas fa-calendar-alt"></i>&nbsp;Oct 2024 - Dec 2024</span>
+          </div>
+        </div>
+        <ul class="timeline-skills-list">
+          <li><i class="fas fa-check-circle"></i>Developed web pages using HTML, CSS, JavaScript, and responsive design principles.</li>
+          <li><i class="fas fa-check-circle"></i>Implemented interactive UI features using JavaScript and DOM manipulation.</li>
+          <li><i class="fas fa-check-circle"></i>Practiced Java programming concepts, object-oriented programming, and problem-solving.</li>
+          <li><i class="fas fa-check-circle"></i>Worked with reusable components and improved website usability and functionality.</li>
+          <li><i class="fas fa-check-circle"></i>Used Git and GitHub for version control and project collaboration.</li>
+        </ul>
+        <div class="timeline-tags">
+          <span class="tag"><i class="fab fa-html5"></i>HTML</span>
+          <span class="tag"><i class="fab fa-css3-alt"></i>CSS</span>
+          <span class="tag"><i class="fab fa-js"></i>JavaScript</span>
+          <span class="tag"><i class="fab fa-java"></i>Java &amp; OOP</span>
+          <span class="tag"><i class="fab fa-git-alt"></i>Git &amp; GitHub</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Artificial Intelligence Intern -->
     <div class="timeline-card fade-in">
       <div class="timeline-dot"><i class="fas fa-brain"></i></div>
       <div class="timeline-content">
@@ -160,24 +198,26 @@
           <div class="timeline-logo"><i class="fas fa-brain"></i></div>
           <div class="timeline-meta">
             <h3>Artificial Intelligence Intern</h3>
-            <span class="company"><i class="fas fa-building"></i>&nbsp;MathWorks</span>
-            <span class="duration"><i class="fas fa-calendar-alt"></i>&nbsp;Internship</span>
+            <span class="company"><i class="fas fa-building"></i>&nbsp;MathWorks Virtual Internship (AICTE &amp; NEAT)</span>
+            <span class="duration"><i class="fas fa-calendar-alt"></i>&nbsp;May 2024 - Sep 2024</span>
           </div>
         </div>
-        <p class="timeline-desc">Gained hands-on experience in Artificial Intelligence and machine learning concepts at MathWorks. Worked extensively with MATLAB-based tools to explore core AI domains.</p>
         <ul class="timeline-skills-list">
-          <li><i class="fas fa-check-circle"></i>Image Processing — filters, edge detection, segmentation, and feature extraction</li>
-          <li><i class="fas fa-check-circle"></i>Signal Processing — waveform analysis, FFT, noise filtering, and frequency domain techniques</li>
-          <li><i class="fas fa-check-circle"></i>Applied AI models and workflows using MATLAB &amp; Simulink environments</li>
+          <li><i class="fas fa-check-circle"></i>Completed the MathWorks Virtual Internship Program &ldquo;Get Started with Artificial Intelligence&rdquo;, supported by AICTE and NEAT.</li>
+          <li><i class="fas fa-check-circle"></i>Worked with MATLAB and Simulink for data preprocessing, model development, and performance evaluation.</li>
+          <li><i class="fas fa-check-circle"></i>Applied classification, regression, and deep learning concepts to machine learning workflows.</li>
+          <li><i class="fas fa-check-circle"></i>Gained experience with dataset preparation, model training, testing, and evaluation.</li>
+          <li><i class="fas fa-check-circle"></i>Used MATLAB and Simulink to understand machine learning workflows and evaluate model performance on prepared datasets.</li>
         </ul>
         <div class="timeline-tags">
           <span class="tag"><i class="fas fa-square-root-alt"></i>MATLAB</span>
-          <span class="tag"><i class="fas fa-image"></i>Image Processing</span>
-          <span class="tag"><i class="fas fa-wave-square"></i>Signal Processing</span>
-          <span class="tag"><i class="fas fa-robot"></i>AI / ML</span>
+          <span class="tag"><i class="fas fa-project-diagram"></i>Simulink</span>
+          <span class="tag"><i class="fas fa-robot"></i>Classification &amp; Regression</span>
+          <span class="tag"><i class="fas fa-network-wired"></i>Deep Learning</span>
         </div>
       </div>
     </div>
+
   </div>
 </section>
 
@@ -186,24 +226,122 @@
   <p class="section-sub center">What I've Built</p>
   <h2 class="section-title">My <span>Projects</span></h2>
   <div class="projects-grid">
+
+    <!-- FINORA -->
     <div class="project-card fade-in">
       <div class="project-card-glow"></div>
-      <div class="project-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="project-icon"><i class="fas fa-chart-line"></i></div>
       <div class="project-info">
-        <h3>Business Management System</h3>
-        <p>A full-stack business management web application that streamlines day-to-day operations. Features include product management, order tracking, customer records, and an admin dashboard with real-time data views.</p>
+        <h3>FINORA</h3>
+        <ul class="project-bullets">
+          <li><i class="fas fa-check-circle"></i>Developed FINORA, a financial management dashboard for tracking income, expenses, budgets, and savings goals.</li>
+          <li><i class="fas fa-check-circle"></i>Implemented transaction management, financial analytics, interactive charts, and CSV report exports.</li>
+          <li><i class="fas fa-check-circle"></i>Developed budget tracking, savings management, currency customization, and theme switching using LocalStorage.</li>
+        </ul>
         <div class="project-tags">
-          <span class="tag"><i class="fab fa-java"></i>Spring Boot</span>
-          <span class="tag"><i class="fas fa-leaf"></i>Thymeleaf</span>
-          <span class="tag"><i class="fas fa-database"></i>MongoDB</span>
-          <span class="tag"><i class="fab fa-html5"></i>HTML/CSS</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Chart.js</span>
+          <span class="tag">GSAP</span>
+          <span class="tag">Day.js</span>
+          <span class="tag">SweetAlert2</span>
+          <span class="tag">LocalStorage</span>
         </div>
         <div class="project-links">
-          <a href="#" class="btn btn-cyan btn-sm"><i class="fab fa-github"></i>&nbsp;GitHub</a>
-          <a href="#" class="btn btn-outline btn-sm"><i class="fas fa-external-link-alt"></i>&nbsp;Live Demo</a>
+          <a href="demos/finora.html" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm"><i class="fas fa-external-link-alt"></i>&nbsp;Live Demo</a>
+          <a href="https://github.com/tirunamguravaiah" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-github"></i>&nbsp;GitHub</a>
         </div>
       </div>
     </div>
+
+    <!-- AI-Powered Emotion Recognition in ECG Signals -->
+    <div class="project-card fade-in">
+      <div class="project-card-glow"></div>
+      <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
+      <div class="project-info">
+        <h3>AI-Powered Emotion Recognition in Electrocardiogram (ECG) Signals</h3>
+        <ul class="project-bullets">
+          <li><i class="fas fa-check-circle"></i>Developed an AI-powered emotion recognition system to classify human emotions using ECG signals.</li>
+          <li><i class="fas fa-check-circle"></i>Implemented ECG signal preprocessing, noise removal, and feature extraction using DCT and Wavelet Transform.</li>
+          <li><i class="fas fa-check-circle"></i>Applied CNN, LSTM, and machine learning algorithms for emotion classification and model evaluation.</li>
+          <li><i class="fas fa-check-circle"></i>Achieved 91.7% accuracy using deep learning models on the DREAMER dataset.</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Python</span>
+          <span class="tag">CNN</span>
+          <span class="tag">LSTM</span>
+          <span class="tag">SVM</span>
+          <span class="tag">PSO</span>
+          <span class="tag">Wavelet Transform</span>
+          <span class="tag">DREAMER Dataset</span>
+        </div>
+        <div class="project-links">
+          <a href="demos/ecg-emotion.html" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm"><i class="fas fa-external-link-alt"></i>&nbsp;Live Demo</a>
+          <a href="https://github.com/tirunamguravaiah" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-github"></i>&nbsp;GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== SKILLS, EDUCATION & CERTIFICATIONS ========== -->
+<section id="skills">
+  <p class="section-sub center">Capabilities &amp; Credentials</p>
+  <h2 class="section-title">Skills &amp; <span>Education</span></h2>
+  <div class="credentials-grid">
+
+    <div class="credential-card fade-in">
+      <div class="credential-head">
+        <div class="credential-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Technical Skills</h3>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Frontend</div>
+        <div class="skill-val">HTML, CSS, JavaScript, React.js, Thymeleaf</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Database</div>
+        <div class="skill-val">MongoDB</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Development</div>
+        <div class="skill-val">UI Development, Responsive Web Design, JavaScript DOM Manipulation, LocalStorage, Data Visualization</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-val">Git, GitHub, Maven, IntelliJ IDEA, VS Code</div>
+      </div>
+    </div>
+
+    <div class="credential-card fade-in">
+      <div class="credential-head">
+        <div class="credential-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Education</h3>
+      </div>
+      <span class="edu-badge">2021 &ndash; 2025</span>
+      <div class="edu-degree">B.Tech in Electronics and Communication Engineering</div>
+      <div class="edu-school">Siddharth Institute of Engineering &amp; Technology</div>
+      <div class="edu-gpa">GPA: 7.21 / 10.0</div>
+    </div>
+
+    <div class="credential-card fade-in">
+      <div class="credential-head">
+        <div class="credential-icon"><i class="fas fa-certificate"></i></div>
+        <h3>Certifications</h3>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Embedded Software Internship</div>
+        <div class="skill-val">ProgMaster Pvt. Ltd. &ndash; Sep 2024 to Oct 2024</div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Artificial Intelligence</div>
+        <div class="skill-val">MathWorks Virtual Internship Program &ndash; AICTE/NEAT</div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -214,10 +352,10 @@
   <div class="contact-inner">
     <div class="contact-info fade-in-left">
       <h3>Let's Talk</h3>
-      <p>Feel free to reach out — I'm always open to new opportunities and collaborations. Let's build something great together!</p>
+      <p>Feel free to reach out &mdash; I'm always open to new opportunities and collaborations. Let's build something great together!</p>
       <div class="contact-detail">
         <div class="icon"><i class="fas fa-phone"></i></div>
-        <div class="text"><div class="label">Phone</div><div class="value">7780731724</div></div>
+        <div class="text"><div class="label">Phone</div><div class="value">+91 7780731724</div></div>
       </div>
       <div class="contact-detail">
         <div class="icon"><i class="fas fa-envelope"></i></div>
@@ -228,27 +366,27 @@
         <div class="text"><div class="label">Location</div><div class="value">Tirupati, India</div></div>
       </div>
       <div class="socials social-footer">
-        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="https://github.com/tirunamguravaiah" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/tirunamguravaiah" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:tguravaiah327@gmail.com" aria-label="Email" class="social-link"><i class="fas fa-envelope"></i></a>
       </div>
     </div>
-    <div class="contact-form fade-in-right">
+    <form class="contact-form fade-in-right" id="contactForm">
       <div class="form-row">
-        <div class="form-group"><input type="text" placeholder="Full Name"></div>
-        <div class="form-group"><input type="email" placeholder="Email Address"></div>
+        <div class="form-group"><input type="text" id="contactName" placeholder="Full Name" required></div>
+        <div class="form-group"><input type="email" id="contactEmail" placeholder="Email Address" required></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><input type="tel" placeholder="Mobile Number"></div>
-        <div class="form-group"><input type="text" placeholder="Email Subject"></div>
+        <div class="form-group"><input type="tel" id="contactPhone" placeholder="Mobile Number"></div>
+        <div class="form-group"><input type="text" id="contactSubject" placeholder="Email Subject"></div>
       </div>
       <div class="form-group">
-        <textarea placeholder="Your Message"></textarea>
+        <textarea id="contactMessage" placeholder="Your Message" required></textarea>
       </div>
-      <button class="btn btn-cyan btn-full">
+      <button type="submit" id="sendBtn" class="btn btn-cyan btn-full">
         Send Message&nbsp;<i class="fas fa-paper-plane"></i>
       </button>
-    </div>
+    </form>
   </div>
 </section>
 
@@ -258,74 +396,5 @@
 </footer>
 
 <script src="script.js"></script>
-<script>
-  /* ── CURSOR ─────────────────────────────────────── */
-  const dot  = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  let mouseX = 0, mouseY = 0;
-  let ringX  = 0, ringY  = 0;
-  let isHover = false;
-
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    dot.style.left = mouseX + 'px';
-    dot.style.top  = mouseY + 'px';
-  });
-
-  (function animateRing(){
-    ringX += (mouseX - ringX) * 0.12;
-    ringY += (mouseY - ringY) * 0.12;
-    ring.style.left = ringX + 'px';
-    ring.style.top  = ringY + 'px';
-    requestAnimationFrame(animateRing);
-  })();
-
-  document.querySelectorAll('a, button, .project-card, .ficon, .social-link, input, textarea').forEach(el => {
-    el.addEventListener('mouseenter', () => { ring.classList.add('hovered'); dot.classList.add('hovered'); });
-    el.addEventListener('mouseleave', () => { ring.classList.remove('hovered'); dot.classList.remove('hovered'); });
-  });
-
-  document.addEventListener('mousedown', () => { ring.classList.add('clicked'); dot.classList.add('clicked'); });
-  document.addEventListener('mouseup',   () => { ring.classList.remove('clicked'); dot.classList.remove('clicked'); });
-
-  /* ── PARTICLES ───────────────────────────────────── */
-  const pc = document.getElementById('particles');
-  for(let i = 0; i < 50; i++){
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${Math.random()*2.5+1}px;height:${Math.random()*2.5+1}px;animation-delay:${Math.random()*10}s;animation-duration:${Math.random()*12+8}s;opacity:${Math.random()*0.4+0.1}`;
-    pc.appendChild(p);
-  }
-
-  /* ── TYPEWRITER ──────────────────────────────────── */
-  const words = ['Fullstack Developer','Spring Boot Dev','AI Enthusiast','Problem Solver'];
-  let wi = 0, ci = 0, del = false;
-  const tEl = document.getElementById('typed-text');
-  function type(){
-    const w = words[wi];
-    tEl.textContent = del ? w.slice(0,--ci) : w.slice(0,++ci);
-    if(!del && ci === w.length) setTimeout(()=>del=true, 1800);
-    else if(del && ci === 0){ del=false; wi=(wi+1)%words.length; }
-    setTimeout(type, del ? 55 : 100);
-  }
-  type();
-
-  /* ── SCROLL REVEAL ───────────────────────────────── */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in,.fade-in-left,.fade-in-right').forEach(e => io.observe(e));
-
-  /* ── NAVBAR ──────────────────────────────────────── */
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-    let cur = '';
-    document.querySelectorAll('section').forEach(s => { if(window.scrollY >= s.offsetTop - 200) cur = s.id; });
-    document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-  });
-
-  function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
-</script>
 </body>
 </html>

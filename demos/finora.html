@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINORA – Financial Management Dashboard | Live Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.10/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root {
+      --bg: #07090f; --bg2: #0d1117; --card: #111827; --border: rgba(0,212,255,.16);
+      --text: #e2e8f0; --muted: #8b949e; --cyan: #00d4ff; --green: #22c55e; --red: #ef4444; --amber: #f59e0b;
+    }
+    body.light {
+      --bg: #f1f5f9; --bg2: #ffffff; --card: #ffffff; --border: rgba(15,23,42,.12);
+      --text: #0f172a; --muted: #64748b; --cyan: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: background .25s, color .25s; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1rem 5%; background: var(--bg2); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; font-size: 1.25rem; font-weight: 700; color: var(--cyan); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+    .btn, select, input {
+      font-family: inherit; font-size: .85rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); padding: .5rem .85rem;
+    }
+    .btn { cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; text-decoration: none; transition: .2s; }
+    .btn-primary { background: var(--cyan); color: #07090f; border-color: var(--cyan); font-weight: 600; }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem 5% 3rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; }
+    .stat-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+    .stat-val { font-size: 1.6rem; font-weight: 700; margin-top: .35rem; }
+    .green { color: var(--green); } .red { color: var(--red); } .cyan { color: var(--cyan); }
+    .main-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+    h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: .75rem; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-grid input, .form-grid select { width: 100%; }
+    .tx-list { list-style: none; max-height: 280px; overflow-y: auto; }
+    .tx-item {
+      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+      padding: .65rem 0; border-bottom: 1px solid var(--border); font-size: .86rem;
+    }
+    .tx-item:last-child { border-bottom: none; }
+    .tx-meta { font-size: .75rem; color: var(--muted); }
+    .del-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-size: .9rem; }
+    .del-btn:hover { color: var(--red); }
+    .progress-wrap { margin-bottom: 1rem; }
+    .progress-head { display: flex; justify-content: space-between; font-size: .84rem; margin-bottom: .35rem; }
+    .bar-bg { height: 10px; background: rgba(148,163,184,.18); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--cyan); border-radius: 99px; transition: width .35s; }
+    .chart-box { position: relative; height: 240px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><i class="fas fa-chart-line"></i> FINORA <span style="font-size:.75rem;font-weight:500;color:var(--muted)">Live Demo</span></div>
+    <div class="top-actions">
+      <select id="currencySelect" aria-label="Currency">
+        <option value="₹">INR (₹)</option>
+        <option value="$">USD ($)</option>
+        <option value="€">EUR (€)</option>
+        <option value="£">GBP (£)</option>
+      </select>
+      <button class="btn" id="themeBtn"><i class="fas fa-adjust"></i> Theme</button>
+      <button class="btn" id="exportCsvBtn"><i class="fas fa-file-csv"></i> Export CSV</button>
+      <a href="../index.html#projects" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Portfolio</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="card"><div class="stat-label">Total Balance</div><div class="stat-val cyan" id="balVal">₹0</div></div>
+      <div class="card"><div class="stat-label">Total Income</div><div class="stat-val green" id="incVal">₹0</div></div>
+      <div class="card"><div class="stat-label">Total Expenses</div><div class="stat-val red" id="expVal">₹0</div></div>
+      <div class="card"><div class="stat-label">Savings Goal Progress</div><div class="stat-val" id="savVal">0%</div></div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2><span><i class="fas fa-plus-circle"></i> Add Transaction</span></h2>
+        <form id="txForm">
+          <div class="form-grid">
+            <input type="text" id="txTitle" placeholder="Description (e.g. Salary, Groceries)" required>
+            <input type="number" id="txAmount" placeholder="Amount" min="1" step="any" required>
+            <select id="txType">
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="txCat">
+              <option value="Salary">Salary</option>
+              <option value="Freelance">Freelance</option>
+              <option value="Food">Food</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Savings">Savings</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Add Transaction</button>
+        </form>
+
+        <h2 style="margin-top:1.25rem"><span>Recent Transactions</span></h2>
+        <ul class="tx-list" id="txList"></ul>
+      </div>
+
+      <div class="card">
+        <h2><span><i class="fas fa-chart-pie"></i> Expense Breakdown</span></h2>
+        <div class="chart-box"><canvas id="expenseChart"></canvas></div>
+
+        <h2 style="margin-top:1.25rem"><span><i class="fas fa-bullseye"></i> Budget &amp; Savings</span></h2>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>Monthly Budget Limit</span><span id="budgetLabel">₹0 / ₹25,000</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="budgetBar" style="width:0%"></div></div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head"><span>Savings Target</span><span id="savingsLabel">₹0 / ₹50,000</span></div>
+          <div class="bar-bg"><div class="bar-fill" id="savingsBar" style="width:0%;background:var(--green)"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'finora_demo_v1';
+    const defaultData = {
+      currency: '₹',
+      theme: 'dark',
+      budgetLimit: 25000,
+      savingsTarget: 50000,
+      transactions: [
+        { id: 1, title: 'Frontend Freelance Project', amount: 35000, type: 'income', category: 'Freelance', date: dayjs().subtract(5, 'day').format('YYYY-MM-DD') },
+        { id: 2, title: 'Monthly Salary', amount: 45000, type: 'income', category: 'Salary', date: dayjs().subtract(10, 'day').format('YYYY-MM-DD') },
+        { id: 3, title: 'Groceries & Dining', amount: 6400, type: 'expense', category: 'Food', date: dayjs().subtract(3, 'day').format('YYYY-MM-DD') },
+        { id: 4, title: 'Internet & Utilities', amount: 3200, type: 'expense', category: 'Bills', date: dayjs().subtract(2, 'day').format('YYYY-MM-DD') },
+        { id: 5, title: 'Emergency Fund Transfer', amount: 18000, type: 'expense', category: 'Savings', date: dayjs().subtract(1, 'day').format('YYYY-MM-DD') }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultData;
+    let chart;
+
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function fmt(n) { return state.currency + Number(n).toLocaleString(); }
+
+    function render() {
+      document.body.classList.toggle('light', state.theme === 'light');
+      document.getElementById('currencySelect').value = state.currency;
+
+      const inc = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+      const exp = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+      const sav = state.transactions.filter(t => t.category === 'Savings').reduce((s, t) => s + t.amount, 0);
+      const bal = inc - exp;
+
+      document.getElementById('balVal').textContent = fmt(bal);
+      document.getElementById('incVal').textContent = fmt(inc);
+      document.getElementById('expVal').textContent = fmt(exp);
+
+      const savPct = Math.min(100, Math.round((sav / state.savingsTarget) * 100));
+      const budPct = Math.min(100, Math.round((exp / state.budgetLimit) * 100));
+      document.getElementById('savVal').textContent = savPct + '%';
+      document.getElementById('budgetLabel').textContent = `${fmt(exp)} / ${fmt(state.budgetLimit)}`;
+      document.getElementById('budgetBar').style.width = budPct + '%';
+      document.getElementById('budgetBar').style.background = budPct > 85 ? 'var(--red)' : 'var(--cyan)';
+      document.getElementById('savingsLabel').textContent = `${fmt(sav)} / ${fmt(state.savingsTarget)}`;
+      document.getElementById('savingsBar').style.width = savPct + '%';
+
+      const list = document.getElementById('txList');
+      list.innerHTML = '';
+      state.transactions.slice().reverse().forEach(t => {
+        const li = document.createElement('li');
+        li.className = 'tx-item';
+        li.innerHTML = `
+          <div>
+            <div><strong>${t.title}</strong></div>
+            <div class="tx-meta">${t.category} &bull; ${dayjs(t.date).format('MMM D, YYYY')}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:.65rem">
+            <span class="${t.type === 'income' ? 'green' : 'red'}" style="font-weight:600">
+              ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}
+            </span>
+            <button class="del-btn" onclick="deleteTx(${t.id})" aria-label="Delete"><i class="fas fa-trash"></i></button>
+          </div>`;
+        list.appendChild(li);
+      });
+
+      const byCat = {};
+      state.transactions.filter(t => t.type === 'expense').forEach(t => {
+        byCat[t.category] = (byCat[t.category] || 0) + t.amount;
+      });
+      const labels = Object.keys(byCat);
+      const values = Object.values(byCat);
+
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('expenseChart'), {
+        type: 'doughnut',
+        data: {
+          labels: labels.length ? labels : ['No Expenses'],
+          datasets: [{
+            data: values.length ? values : [1],
+            backgroundColor: ['#00d4ff', '#22c55e', '#f59e0b', '#ef4444', '#a855f7'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'right', labels: { color: state.theme === 'light' ? '#0f172a' : '#e2e8f0' } } }
+        }
+      });
+    }
+
+    window.deleteTx = function (id) {
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      save(); render();
+    };
+
+    document.getElementById('txForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const title = document.getElementById('txTitle').value.trim();
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      const type = document.getElementById('txType').value;
+      const category = document.getElementById('txCat').value;
+      if (!title || !amount) return;
+      state.transactions.push({ id: Date.now(), title, amount, type, category, date: dayjs().format('YYYY-MM-DD') });
+      save(); render(); this.reset();
+      Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Transaction added', showConfirmButton: false, timer: 1500 });
+    });
+
+    document.getElementById('currencySelect').addEventListener('change', function () {
+      state.currency = this.value; save(); render();
+    });
+
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); render();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', function () {
+      const rows = [['Date', 'Title', 'Type', 'Category', 'Amount']];
+      state.transactions.forEach(t => rows.push([t.date, `"${t.title}"`, t.type, t.category, t.amount]));
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'finora-report.csv';
+      a.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>
